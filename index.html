@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>First Paycheck (Georgia)</title>
+    <meta
+      name="description"
+      content="See where your first paycheck goes in Georgia: gross pay, Social Security, Medicare, federal and Georgia withholding, take-home pay, and whether you have to file. Private and offline."
+    />
+    <meta name="theme-color" content="#2a231a" />
+    <script>
+      // Pick light or dark before anything is drawn, so the page never flashes the
+      // wrong colors. app.js runs the Auto / Light / Dark buttons after that.
+      (function () {
+        var choice = "auto";
+        try {
+          choice = localStorage.getItem("first-paycheck-theme") || "auto";
+        } catch (err) {
+          // Storage is blocked: stay on Auto.
+        }
+        var dark =
+          choice === "dark" ||
+          (choice !== "light" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      })();
+    </script>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="home/main.js"></script>
+  </head>
+  <body data-page="home">
+    <a class="skip" href="#main" data-skip>Skip to the page</a>
+
+    <header class="band">
+      <a class="brand" href="#" data-words>First Paycheck</a>
+      <nav class="choices tabs" role="tablist" aria-label="Pages" id="tabs">
+        <span class="thumb" aria-hidden="true"></span>
+        <button type="button" role="tab" id="tab-paycheck" aria-controls="panel-paycheck" aria-selected="true">Paycheck</button>
+        <button type="button" role="tab" id="tab-afford" aria-controls="panel-afford" aria-selected="false" tabindex="-1">Afford it</button>
+        <button type="button" role="tab" id="tab-file" aria-controls="panel-file" aria-selected="false" tabindex="-1">File?</button>
+        <button type="button" role="tab" id="tab-math" aria-controls="panel-math" aria-selected="false" tabindex="-1">The math</button>
+      </nav>
+      <a class="button small" href="#/paycheck" data-words>Your paycheck</a>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <noscript><p class="wrap">First Paycheck needs JavaScript to do the math.</p></noscript>
+
+      <!-- ===================== HOME: INSIDE THE PAINTING ===================== -->
+      <section id="view-home">
+        <div class="scenes" id="scenes">
+        <div class="stage">
+          <div class="picture">
+            <img src="art/tax-office-1600.jpg" width="2800" height="1750" alt="A painting of a crowded office. Villagers with hats, eggs, grapes and a bird wait at a desk buried in papers, where a man in a square cap reads a letter." />
+            <canvas aria-hidden="true"></canvas>
+          </div>
+          <canvas class="threads" aria-hidden="true"></canvas>
+          <div class="scene low" data-wide="left" data-tall="bottom">
+            <h1 id="home-title" tabindex="-1">Where your pay goes.</h1>
+            <div class="say">
+              <p>In 1616, Pieter Brueghel the Younger painted this office. People wait with their hats off while a man in a square cap reads their papers.</p>
+              <p>First Paycheck does the reading for you. Type your wage and hours, and it shows where every dollar of a Georgia paycheck goes before you get it.</p>
+            </div>
+            <p class="actions"><a class="button pale" href="#/paycheck" data-words>See your paycheck</a></p>
+            <p class="hang">Oil on wood, 1616</p>
+          </div>
+          <div class="scene right low" data-wide="right" data-tall="bottom">
+            <h2>You expect $300.</h2>
+            <div class="say">
+              <p>He has taken his hat off and he’s leaning on his stick. He looks like he has been here a while.</p>
+              <p>Say you work 20 hours at $15 an hour. That’s $300, and it’s called gross pay: what you earn before anything comes out. The check you get is smaller.</p>
+            </div>
+            <p class="hang">20 hours × $15 = $300</p>
+          </div>
+          <div class="scene right low" data-wide="right" data-tall="bottom">
+            <h2>Look before payday.</h2>
+            <div class="say">
+              <p>Someone is checking the room from behind the door. You can only see one of his eyes.</p>
+              <p>You can check too, even before you start the job. There’s no account and no sign-up. What you type stays in your browser and isn’t sent anywhere.</p>
+            </div>
+            <p class="hang">No account needed</p>
+          </div>
+          <div class="scene" data-wide="left" data-tall="top">
+            <h2>One egg leaves.</h2>
+            <div class="say">
+              <p>People seem to have brought food to pay with, like this basket of eggs. One of them is about to leave.</p>
+              <p>Social Security works that way. It takes 6.2% of every paycheck, starting with your first dollar. From $300, that’s $18.60.</p>
+            </div>
+            <p class="hang">$281.40 left</p>
+          </div>
+          <div class="scene" data-wide="left" data-tall="top">
+            <h2>It lands on the desk.</h2>
+            <div class="say">
+              <p>The egg ends up in a red bowl between the piles of paper. It won’t be going back.</p>
+              <p>Medicare comes out next: 1.45%, or $4.35. There’s no minimum for these two. Even a paycheck for one shift loses 7.65% to them.</p>
+            </div>
+            <p class="hang">$277.05 left</p>
+          </div>
+          <div class="scene right low" data-wide="right" data-tall="bottom">
+            <h2>It’s guessing your year.</h2>
+            <div class="say">
+              <p>There’s an hourglass on the desk, in a red frame. It has been running since 1616 and still hasn’t run out.</p>
+              <p>Federal income tax works off a guess. Each payday, your employer acts as if you’ll earn this much all year. $300 a week makes $15,600, which is low enough that nothing is held back.</p>
+            </div>
+            <p class="hang">Federal tax: $0.00</p>
+          </div>
+          <div class="scene low" data-wide="left" data-tall="bottom">
+            <h2>Rules have a year on them.</h2>
+            <div class="say">
+              <p>The sheet on the wall is an almanac, and it’s in French. You can still read the word at the top.</p>
+              <p>In 2026, Georgia’s rate went from 5.19% down to 4.99%, and it skips the first $288.46 of a weekly check. That leaves $11.54 to tax, so Georgia gets 58 cents.</p>
+            </div>
+            <p class="hang">$276.47 left</p>
+          </div>
+          <div class="scene right" data-wide="right" data-tall="top">
+            <h2>This part is yours.</h2>
+            <div class="say">
+              <p>The man with white hair is holding out his hat. It’s empty so far.</p>
+              <p>Yours would have $276.47 in it. That’s take-home pay, about 92 cents of every dollar. The app draws your dollar as a bar, so you can see each piece.</p>
+            </div>
+            <p class="hang">Take-home: $276.47</p>
+          </div>
+          <div class="scene" data-wide="left" data-tall="top">
+            <h2>Shoes cost five hours.</h2>
+            <div class="say">
+              <p>A bird hangs upside down beside him. It may be what he plans to pay with.</p>
+              <p>Prices feel different when you count in work. At $15 an hour, $70 shoes take 5 hours and 4 minutes after taxes. Type any price and the app counts the hours.</p>
+            </div>
+            <p class="hang">$70 = 5 h 4 min</p>
+          </div>
+          <div class="scene right low" data-wide="right" data-tall="bottom">
+            <h2>Check the math.</h2>
+            <div class="say">
+              <p>The young man at the back has his head down, writing. Nobody in the line can see what he puts on the page.</p>
+              <p>You can see ours. Every line opens to show its math, and every rate links to the IRS or Georgia page it came from, with the date it was checked.</p>
+            </div>
+            <p class="hang">Every rate has a source</p>
+          </div>
+          <div class="scene low" data-wide="left" data-tall="bottom">
+            <h2>Every bag has a label.</h2>
+            <div class="say">
+              <p>Look at the bags on this wall. Almost all of them have a little note with writing on it.</p>
+              <p>Pay stubs have labels too: gross, net, withholding, W-4. The app explains each line in one plain sentence, so you don’t have to look it up.</p>
+            </div>
+            <p class="hang">Net = what you keep</p>
+          </div>
+          <div class="scene right low" data-wide="right" data-tall="bottom">
+            <h2>Do I have to file?</h2>
+            <div class="say">
+              <p>He’s leaning across the desk and pointing at the letter. He has a question.</p>
+              <p>This is the big one. Say you make $15,600 in wages in 2026 and a parent claims you. You don’t have to file a federal tax return, but Georgia likely wants one. The File? page works out your own case.</p>
+            </div>
+            <p class="hang">Federal no, Georgia likely</p>
+          </div>
+          <div class="scene low" data-wide="left" data-tall="bottom">
+            <h2>Nobody agrees on him.</h2>
+            <div class="say">
+              <p>Some people call him a tax collector. Others say the square cap and the bags of papers make him a lawyer. The painting has gone by both names.</p>
+              <p>Tax pages disagree too. Most IRS pages we checked put the 2026 standard deduction at $16,100, and one said $16,600. The app uses the first number and tells you about the second.</p>
+            </div>
+            <p class="hang">$16,100 or $16,600?</p>
+          </div>
+          <div class="scene right" data-wide="right" data-tall="top">
+            <h2>Money on the floor.</h2>
+            <div class="say">
+              <p>Torn notes are all over the floor, and nobody is picking them up.</p>
+              <p>Money gets left behind the same way. If federal tax was held back and you didn’t owe it, you get it back only by filing a return. That can happen with a summer job.</p>
+            </div>
+            <p class="hang">Only back if you file</p>
+          </div>
+          <div class="scene low" data-wide="left" data-tall="bottom">
+            <h2>Paid in cash? Look here.</h2>
+            <div class="say">
+              <p>He’s on the far side of the desk with his hat behind his back, away from everyone in line.</p>
+              <p>If people pay you directly for mowing or tutoring, nobody holds tax back for you. Make $1,000 after costs, and the app says to set aside $141.30 for self-employment tax.</p>
+            </div>
+            <p class="hang">Set aside $141.30</p>
+          </div>
+          <div class="scene low" data-wide="left" data-tall="bottom">
+            <h2>Now do yours.</h2>
+            <div class="say">
+              <p>That was one example: $15 an hour, 20 hours, paid every week. It started at $300 and ended at $276.47.</p>
+              <p>Put in your own wage and hours, and pick how often you get paid. The numbers change while you type.</p>
+            </div>
+            <p class="actions"><a class="button pale" href="#/paycheck" data-words>See your paycheck</a></p>
+          </div>
+          <div class="scene finale">
+            <h2>Step back.</h2>
+            <div class="say">
+              <p>One office from 1616, hanging inside itself. One paycheck, taken apart.</p>
+            </div>
+            <dl class="mine" id="mine">
+              <div><dt>You earn</dt><dd data-mine="gross"></dd></div>
+              <div><dt>Comes out</dt><dd data-mine="totalTaken"></dd></div>
+              <div><dt>You keep</dt><dd data-mine="takeHome"></dd></div>
+            </dl>
+            <p class="actions"><a class="button pale" href="#/paycheck" data-words>See every line</a></p>
+            <div class="small-print">
+              <p id="mine-note"></p>
+              <p>The painting is The Tax Collector by Pieter Brueghel the Younger, 1616, from the Museu Medeiros e Almeida in Lisbon. It is in the public domain. The movement was added for this page. Estimates for learning, not tax advice.</p>
+            </div>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <!-- ===================== PAYCHECK ===================== -->
+      <section class="panel" role="tabpanel" id="panel-paycheck" aria-labelledby="tab-paycheck" hidden>
+        <div class="ask">
+          <h1 tabindex="-1" data-words>Your paycheck</h1>
+          <p class="lead" data-words>Put in your wage and hours. The stub changes while you type.</p>
+          <form class="glass" id="pay-form" novalidate>
+            <div class="pair">
+              <div class="field">
+                <label for="wage">Hourly wage</label>
+                <span class="money-input"><span aria-hidden="true">$</span><input id="wage" name="wage" type="number" inputmode="decimal" min="0" step="0.01" autocomplete="off" /></span>
+              </div>
+              <div class="field">
+                <label for="hours">Hours per week</label>
+                <input id="hours" name="hours" type="number" inputmode="decimal" min="0" max="168" step="0.25" autocomplete="off" />
+              </div>
+            </div>
+            <fieldset class="field">
+              <legend>How often you get paid</legend>
+              <div class="choices" id="frequency-choices">
+                <span class="thumb" aria-hidden="true"></span>
+                <label><input type="radio" name="frequency" value="weekly" />Weekly</label>
+                <label><input type="radio" name="frequency" value="biweekly" />Every 2 weeks</label>
+                <label><input type="radio" name="frequency" value="semimonthly" />Twice a month</label>
+              </div>
+            </fieldset>
+            <label class="switch">
+              <input type="checkbox" name="dependent" data-dependent />
+              <span class="knob" aria-hidden="true"></span>
+              <span>A parent or someone else claims me as a dependent on their taxes</span>
+            </label>
+            <p class="error" id="pay-error" role="alert"></p>
+          </form>
+          <p class="yours"><strong data-mine="takeHome"></strong> <span>is yours, from <span data-mine="gross"></span></span></p>
+        </div>
+
+        <div class="answer">
+          <article class="sheet stub" aria-labelledby="stub-title">
+            <header class="stub-head">
+              <h2 id="stub-title">One paycheck</h2>
+              <p class="stub-meta" id="stub-meta"></p>
+            </header>
+            <ul class="lines">
+            <li class="line line-gross">
+              <div class="line-row"><span class="line-name">Gross pay</span><span class="amount" data-out="gross"></span></div>
+              <p class="line-why">Your hourly wage times your hours, before anything comes out.</p>
+              <details class="math"><summary>Show the math</summary><p data-math="gross"></p></details>
+            </li>
+            <li class="line">
+              <div class="line-row"><span class="line-name"><span class="key key-ss" aria-hidden="true"></span>Social Security</span><span class="amount minus" data-out="socialSecurity"></span></div>
+              <p class="line-why">Social Security (old-age, survivors and disability insurance) takes 6.2% of every dollar you earn, starting with the first one.</p>
+              <details class="math"><summary>Show the math</summary><p data-math="socialSecurity"></p></details>
+            </li>
+            <li class="line">
+              <div class="line-row"><span class="line-name"><span class="key key-med" aria-hidden="true"></span>Medicare</span><span class="amount minus" data-out="medicare"></span></div>
+              <p class="line-why">Medicare (hospital insurance) takes 1.45% of every dollar; together with Social Security that is 7.65%.</p>
+              <details class="math"><summary>Show the math</summary><p data-math="medicare"></p></details>
+            </li>
+            <li class="line">
+              <div class="line-row"><span class="line-name"><span class="key key-fed" aria-hidden="true"></span>Federal income tax <span class="tag">estimate</span></span><span class="amount minus" data-out="federal"></span></div>
+              <p class="line-why">Your employer holds back part of your pay toward your yearly income tax, using IRS tables and your W-4 form.</p>
+              <details class="math"><summary>Show the math</summary><p data-math="federal"></p></details>
+            </li>
+            <li class="line">
+              <div class="line-row"><span class="line-name"><span class="key key-ga" aria-hidden="true"></span>Georgia income tax <span class="tag">estimate</span></span><span class="amount minus" data-out="georgia"></span></div>
+              <p class="line-why">Georgia holds back a flat 4.99% of the part of each paycheck above a standard deduction, using your G-4 form.</p>
+              <details class="math"><summary>Show the math</summary><p data-math="georgia"></p></details>
+            </li>
+            <li class="line line-net">
+              <div class="line-row"><span class="line-name"><span class="key key-take" aria-hidden="true"></span>Take-home pay</span><span class="amount" data-out="takeHome"></span></div>
+              <p class="line-why">What actually lands in your account.</p>
+            </li>
+          </ul>
+            <div class="dollar">
+            <h3 class="mini-title">Where each dollar goes</h3>
+            <div class="bar" id="dollar-bar" role="img" aria-label="">
+              <span class="seg seg-take" data-seg="takeHome"></span>
+              <span class="seg seg-ss" data-seg="socialSecurity"></span>
+              <span class="seg seg-med" data-seg="medicare"></span>
+              <span class="seg seg-fed" data-seg="federal"></span>
+              <span class="seg seg-ga" data-seg="georgia"></span>
+            </div>
+            <ul class="legend" id="dollar-legend" aria-hidden="true">
+              <li><span class="key key-take"></span>Take-home <b data-cents="takeHome"></b></li>
+              <li><span class="key key-ss"></span>Social Security <b data-cents="socialSecurity"></b></li>
+              <li><span class="key key-med"></span>Medicare <b data-cents="medicare"></b></li>
+              <li><span class="key key-fed"></span>Federal <b data-cents="federal"></b></li>
+              <li><span class="key key-ga"></span>Georgia <b data-cents="georgia"></b></li>
+            </ul>
+          </div>
+            <p class="stub-foot">Estimates for a simple W-4 and G-4 (single, nothing else filled in). Your real stub can differ.</p>
+          </article>
+
+          <section class="sheet" aria-labelledby="annual-title">
+            <h2 id="annual-title">A full year of these</h2>
+            <table class="totals">
+            <tbody>
+              <tr><th scope="row">Gross pay</th><td data-annual="gross"></td></tr>
+              <tr><th scope="row">Social Security</th><td data-annual="socialSecurity"></td></tr>
+              <tr><th scope="row">Medicare</th><td data-annual="medicare"></td></tr>
+              <tr><th scope="row">Federal withholding</th><td data-annual="federal"></td></tr>
+              <tr><th scope="row">Georgia withholding</th><td data-annual="georgia"></td></tr>
+              <tr class="total-row"><th scope="row">Take-home pay</th><td data-annual="takeHome"></td></tr>
+            </tbody>
+          </table>
+          <p class="note" id="caps-note" hidden></p>
+
+          <h3 class="mini-title">At tax time <span class="tag">estimate</span></h3>
+          <p class="small">Withholding is a guess made each payday. At tax time the real tax for the year is worked out, and you get back anything extra.</p>
+          <table class="totals">
+            <thead><tr><th scope="col"></th><th scope="col">Federal</th><th scope="col">Georgia</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Withheld during the year</th><td data-tt="federalWithheld"></td><td data-tt="georgiaWithheld"></td></tr>
+              <tr><th scope="row">Estimated tax for the year</th><td data-tt="federalOwed"></td><td data-tt="georgiaOwed"></td></tr>
+              <tr class="total-row"><th scope="row">Difference</th><td data-tt="federalDifference"></td><td data-tt="georgiaDifference"></td></tr>
+            </tbody>
+          </table>
+          <p class="small" id="taxtime-note"></p>
+          </section>
+
+          <details class="sheet explainer" id="explainer">
+            <summary><h2>Why is my paycheck smaller than I expected?</h2></summary>
+            <ol class="reasons">
+            <li><b>Taxes come out first.</b> Your wage times your hours is your <i>gross</i> pay. Your take-home (<i>net</i>) pay is what is left after taxes are held back.</li>
+            <li><b>Social Security and Medicare start at the first dollar.</b> Together they take 7.65% of every paycheck. Income tax has a standard deduction; these two do not.</li>
+            <li><b>Withholding assumes you earn this much all year.</b> If you only work over the summer, more may be held back than you actually owe. You get the extra back only if you file a tax return; the IRS says you should file if you can get money back, even when you don't have to.</li>
+            <li><b>Pay schedule changes the size of each check.</b> Twice a month means 24 paychecks a year; every 2 weeks means 26. Each twice-a-month check is bigger, but the year adds up the same.</li>
+            <li><b>Your W-4 and G-4 matter.</b> This app assumes the simplest forms: single, nothing else filled in. The 2026 W-4 has a box to claim exemption from federal withholding if you owed no federal income tax last year and expect to owe none this year (IRS Publication 15-T). Social Security and Medicare still come out.</li>
+            <li><b>Georgia changed its rate in 2026.</b> The rate dropped from 5.19% to 4.99%, but employers could keep withholding 5.19% until 2026-05-11 (Georgia's 2026 Employer's Tax Guide), so an early-2026 paycheck may show a little more Georgia tax.</li>
+            <li><b>Your employer may take out other things.</b> This app shows taxes only. Anything else you agreed to have taken out will also shrink your check.</li>
+          </ol>
+          </details>
+        </div>
+      </section>
+
+      <!-- ===================== AFFORD IT ===================== -->
+      <section class="panel" role="tabpanel" id="panel-afford" aria-labelledby="tab-afford" hidden>
+        <div class="ask">
+          <h1 tabindex="-1" data-words>Hours to afford it</h1>
+          <p class="lead" data-words>Type a price and see how long you'd work for it, after taxes.</p>
+          <form class="glass" id="afford-form" novalidate>
+            <div class="field">
+                <label for="price">Price of the thing you want</label>
+                <span class="money-input"><span aria-hidden="true">$</span><input id="price" name="price" type="number" inputmode="decimal" min="0" step="0.01" autocomplete="off" /></span>
+              </div>
+            <p class="soft" id="afford-basis"></p>
+          </form>
+        </div>
+        <div class="answer">
+          <section class="sheet afford-result" aria-live="polite" aria-labelledby="afford-title">
+            <h2 class="spoken" id="afford-title">Result</h2>
+            <p class="afford-empty" id="afford-empty" hidden>Enter a wage and hours on the <button type="button" class="text-button" data-go="paycheck">Paycheck</button> page first.</p>
+            <div id="afford-body">
+              <p class="afford-big"><span id="afford-time"></span><span class="afford-unit"> of work</span></p>
+              <p class="afford-compare" id="afford-compare"></p>
+              <div class="blocks" id="afford-blocks" aria-hidden="true"></div>
+              <p class="soft" id="afford-blocks-key">Each block is one hour of work.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ===================== DO I HAVE TO FILE? ===================== -->
+      <section class="panel" role="tabpanel" id="panel-file" aria-labelledby="tab-file" hidden>
+        <div class="ask">
+          <h1 tabindex="-1" data-words>Do I have to file?</h1>
+          <p class="lead" data-words>A quick check for simple 2026 cases: single, under 65, not blind, with wages, a little interest, or a small side job.</p>
+          <form class="glass" id="file-form" novalidate>
+            <fieldset class="field">
+              <legend>How did you earn the money?</legend>
+              <div class="choices" id="filePath-choices">
+                <span class="thumb" aria-hidden="true"></span>
+                <label><input type="radio" name="filePath" value="wages" />Job with a W-2</label>
+                <label><input type="radio" name="filePath" value="self" />Paid directly</label>
+              </div>
+            </fieldset>
+
+            <div id="wages-fields" class="fields">
+              <div class="field">
+                <label for="file-wages">Wages for 2026 (W-2 box 1)</label>
+                <span class="money-input"><span aria-hidden="true">$</span><input id="file-wages" name="wages" type="number" inputmode="decimal" min="0" step="0.01" autocomplete="off" /></span>
+              </div>
+              <div class="field">
+                <label for="file-withheld">Federal tax withheld (W-2 box 2)</label>
+                <span class="money-input"><span aria-hidden="true">$</span><input id="file-withheld" name="withheld" type="number" inputmode="decimal" min="0" step="0.01" autocomplete="off" /></span>
+              </div>
+              <div class="field">
+                <label for="file-unearned">Interest or other unearned income</label>
+                <span class="money-input"><span aria-hidden="true">$</span><input id="file-unearned" name="unearned" type="number" inputmode="decimal" min="0" step="0.01" autocomplete="off" /></span>
+              </div>
+              <button type="button" class="button plain" id="use-paycheck" data-words>Use a full year of my paycheck</button>
+              <label class="switch">
+              <input type="checkbox" name="dependent" data-dependent />
+              <span class="knob" aria-hidden="true"></span>
+              <span>A parent or someone else claims me as a dependent on their taxes</span>
+            </label>
+            </div>
+
+            <div id="self-fields" class="fields" hidden>
+              <p class="soft">Tutoring, mowing, babysitting: work where nobody gives you a paycheck.</p>
+              <div class="field">
+                <label for="se-income">Money you were paid in 2026</label>
+                <span class="money-input"><span aria-hidden="true">$</span><input id="se-income" name="seIncome" type="number" inputmode="decimal" min="0" step="0.01" autocomplete="off" /></span>
+              </div>
+              <div class="field">
+                <label for="se-expenses">What you spent to do the work</label>
+                <span class="money-input"><span aria-hidden="true">$</span><input id="se-expenses" name="seExpenses" type="number" inputmode="decimal" min="0" step="0.01" autocomplete="off" /></span>
+              </div>
+              <p class="soft">Count every payment for the work, in any form (cash, payment apps, goods), whether or not you got a tax form. Gifts from family are not income.</p>
+            </div>
+          </form>
+        </div>
+
+        <div class="answer">
+          <section class="sheet verdict-card" aria-live="polite" aria-labelledby="verdict">
+            <p class="verdict" id="verdict"></p>
+            <ul class="verdict-reasons" id="verdict-reasons"></ul>
+            <div class="georgia-file" id="georgia-file">
+            <p class="georgia-verdict" id="georgia-verdict"></p>
+            <p id="georgia-why"></p>
+            <p>Georgia tax withheld comes back only if you file a Georgia return.</p>
+            <p class="small">Estimate: Georgia also allows personal exemptions, and has its own rules for dependents. This app does not include either, so it compares your income with the $15,000 standard deduction only. Rule from <a href="https://georgia.gov/file-individual-state-income-taxes">georgia.gov, File Individual State Income Taxes</a> (page last updated May 2026), checked 2026-12-10.</p>
+          </div>
+            <div class="set-aside" id="set-aside" hidden>
+              <p class="set-aside-label">Set aside for self-employment tax</p>
+              <p class="set-aside-amount" data-out="setAside"></p>
+            </div>
+            <div class="file-math" id="file-math"></div>
+            <p class="small" id="file-footnote"></p>
+            <p class="notice"><b>Not tax advice.</b> Ask a parent or a tax professional if you are unsure.</p>
+          </section>
+        </div>
+      </section>
+
+      <!-- ===================== HOW WE CALCULATED THIS ===================== -->
+      <section class="panel" role="tabpanel" id="panel-math" aria-labelledby="tab-math" hidden>
+        <div class="ask">
+          <h1 tabindex="-1" data-words>The math</h1>
+          <p class="lead" data-words>Every number here comes from an official page we opened: the IRS, the Georgia Department of Revenue, or georgia.gov. All amounts are for 2026, and they change every year.</p>
+          <div class="glass"><p class="notice"><b>Estimates, not exact.</b> Withholding uses the official 2026 percentage methods for the simplest W-4 and G-4, but your employer may use the tax tables or other settings, so your stub can differ by a few cents or more. Nothing here is tax advice.</p></div>
+        </div>
+        <div class="answer">
+
+        <section class="sheet">
+          <h3 class="mini-title">Figures used</h3>
+          <div class="table-scroll">
+            <table class="sources">
+              <thead><tr><th scope="col">What</th><th scope="col">Figure</th><th scope="col">Source</th><th scope="col">Checked</th></tr></thead>
+              <tbody>
+                <tr><td>Social Security, employee share</td><td data-rate="socialSecurityRate" data-format="percent"></td><td><a href="https://www.irs.gov/taxtopics/tc751">IRS Topic 751</a> (page updated 2026-11-09)</td><td>2026-12-06</td></tr>
+                <tr><td>Medicare, employee share</td><td data-rate="medicareRate" data-format="percent"></td><td><a href="https://www.irs.gov/taxtopics/tc751">IRS Topic 751</a></td><td>2026-12-06</td></tr>
+                <tr><td>Social Security wage base (no Social Security tax above it)</td><td data-rate="socialSecurityWageBase" data-format="money0"></td><td><a href="https://www.irs.gov/taxtopics/tc751">IRS Topic 751</a></td><td>2026-12-06</td></tr>
+                <tr><td>Additional Medicare tax on wages over</td><td><span data-rate="additionalMedicareRate" data-format="percent"></span> over <span data-rate="additionalMedicareThreshold" data-format="money0"></span></td><td><a href="https://www.irs.gov/taxtopics/tc751">IRS Topic 751</a></td><td>2026-12-06</td></tr>
+                <tr><td>Paychecks per year: weekly, every 2 weeks, twice a month</td><td><span data-rate="periodsPerYear.weekly"></span>, <span data-rate="periodsPerYear.biweekly"></span>, <span data-rate="periodsPerYear.semimonthly"></span></td><td><a href="https://www.irs.gov/publications/p15t">IRS Publication 15-T (2026)</a>, Table 3</td><td>2026-12-06</td></tr>
+                <tr><td>Federal withholding: amount subtracted for a single W-4 (Worksheet 1A, line 1g)</td><td data-rate="federalWithholding.line1gSingle" data-format="money0"></td><td><a href="https://www.irs.gov/publications/p15t">IRS Publication 15-T (2026)</a></td><td>2026-12-06</td></tr>
+                <tr><td>Federal withholding table: Single, standard withholding (rows below)</td><td>8 rows, 0% to 37%</td><td><a href="https://www.irs.gov/publications/p15t">IRS Publication 15-T (2026)</a>, Annual Percentage Method</td><td>2026-12-06</td></tr>
+                <tr><td>Federal standard deduction, single</td><td data-rate="standardDeductionSingle" data-format="money0"></td><td><a href="https://www.irs.gov/irb/2025-45_IRB">Rev. Proc. 2025-32</a>, section 4.14; <a href="https://www.irs.gov/newsroom/working-families-tax-cuts-individuals-and-workers">IRS Working Families Tax Cuts</a> (updated 2026-08-27). <b>Conflict:</b> the IRS <a href="https://www.irs.gov/credits-and-deductions-for-individuals">Credits and deductions</a> page (updated 2026-12-01) says $16,600. We use $16,100, which also matches the 2026 withholding tables.</td><td>2026-12-06</td></tr>
+                <tr><td>Standard deduction if you are a dependent</td><td>greater of <span data-rate="dependentDeductionMinimum" data-format="money0"></span> or earned income + <span data-rate="dependentEarnedIncomeAdd" data-format="money0"></span></td><td><a href="https://www.irs.gov/taxtopics/tc551">IRS Topic 551</a> (updated 2026-12-02); Rev. Proc. 2025-32, section 4.14(2)</td><td>2026-12-06</td></tr>
+                <tr><td>Federal income tax brackets, single (rows below)</td><td>7 brackets, 10% to 37%</td><td><a href="https://www.irs.gov/irb/2025-45_IRB">Rev. Proc. 2025-32</a>, section 4.01, Table 3</td><td>2026-12-06</td></tr>
+                <tr><td>Georgia income tax rate (flat)</td><td data-rate="georgia.rate" data-format="percent"></td><td><a href="https://dor.georgia.gov/taxes/important-tax-updates">Georgia DOR, Important Tax Updates</a>; <a href="https://dor.georgia.gov/document/document/2026-employers-tax-guide-updated-june-2026/download">2026 Employer's Tax Guide (June 2026)</a></td><td>2026-12-06</td></tr>
+                <tr><td>Georgia standard deduction, single (per year)</td><td data-rate="georgia.standardDeductionSingle" data-format="money0"></td><td><a href="https://dor.georgia.gov/taxes/important-tax-updates">Georgia DOR, Important Tax Updates</a></td><td>2026-12-06</td></tr>
+                <tr><td>Georgia withholding deduction per paycheck, single: weekly, every 2 weeks, twice a month</td><td><span data-rate="georgia.standardDeductionPerPeriodSingle.weekly" data-format="money"></span>, <span data-rate="georgia.standardDeductionPerPeriodSingle.biweekly" data-format="money"></span>, <span data-rate="georgia.standardDeductionPerPeriodSingle.semimonthly" data-format="money"></span></td><td><a href="https://dor.georgia.gov/document/document/2026-employers-tax-guide-updated-june-2026/download">2026 Employer's Tax Guide</a>, Percentage Method, Table E</td><td>2026-12-06</td></tr>
+                <tr><td>Self-employment tax</td><td><span data-rate="selfEmployment.totalRate" data-format="percent"></span> (<span data-rate="selfEmployment.socialSecurityPart" data-format="percent"></span> + <span data-rate="selfEmployment.medicarePart" data-format="percent"></span>)</td><td><a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes">IRS Self-Employment Tax</a> (updated 2026-11-27)</td><td>2026-12-06</td></tr>
+                <tr><td>Must file and pay self-employment tax when net earnings are</td><td><span data-rate="selfEmployment.filingThreshold" data-format="money0"></span> or more</td><td><a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes">IRS Self-Employment Tax</a>; <a href="https://www.irs.gov/publications/p501">IRS Publication 501 (2025)</a></td><td>2026-12-06</td></tr>
+                <tr><td>Net earnings from self-employment = profit times</td><td data-rate="selfEmployment.netEarningsFactor" data-format="percent"></td><td><a href="https://www.irs.gov/publications/p334">IRS Publication 334 (2025)</a></td><td>2026-12-06</td></tr>
+                <tr><td>Estimated tax payments generally needed if you expect to owe</td><td><span data-rate="selfEmployment.estimatedTaxThreshold" data-format="money0"></span> or more</td><td><a href="https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes">IRS Estimated Taxes</a> (updated 2026-11-23): individuals "generally have to make estimated tax payments if they expect to owe tax of $1,000 or more"</td><td>2026-12-10</td></tr>
+                <tr><td>Dependent must file if unearned income is over / earned income is over / gross income is over</td><td><span data-rate="filing.dependentUnearnedOver" data-format="money0"></span> / <span data-rate="filing.dependentEarnedOver" data-format="money0"></span> / greater of $1,350 or earned income (up to <span data-rate="filing.dependentEarnedCap" data-format="money0"></span>) + $450</td><td><b>Worked out, not copied:</b> the rule from <a href="https://www.irs.gov/publications/p501">IRS Publication 501 (2025)</a>, Table 2, applied to the 2026 standard deduction. The 2026 edition was not checked.</td><td>2026-12-06</td></tr>
+                <tr><td>Not a dependent: must file if gross income is at least</td><td data-rate="filing.nonDependentGrossAtLeast" data-format="money0"></td><td><b>Worked out, not copied:</b> the rule from <a href="https://www.irs.gov/publications/p501">IRS Publication 501 (2025)</a>, Table 1, with the 2026 standard deduction</td><td>2026-12-06</td></tr>
+                <tr><td>Must file a Georgia return if you must file a federal return, or your income is more than Georgia's standard deduction and personal exemptions</td><td>over <span data-rate="georgia.standardDeductionSingle" data-format="money0"></span> (personal exemptions and dependent rules not included, so an estimate)</td><td><a href="https://georgia.gov/file-individual-state-income-taxes">georgia.gov, File Individual State Income Taxes</a> (page last updated May 2026)</td><td>2026-12-10</td></tr>
+                <tr><td>File even when you don't have to, if tax was withheld, to get it back</td><td>&nbsp;</td><td><a href="https://www.irs.gov/publications/p501">IRS Publication 501 (2025)</a>, "Who Should File"</td><td>2026-12-06</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="sheet">
+          <h3 class="mini-title">How each line is worked out</h3>
+          <dl class="formulas">
+            <dt>Gross pay</dt>
+            <dd>hourly wage &times; hours per week &times; 52 weeks &divide; paychecks per year</dd>
+            <dt>Social Security and Medicare</dt>
+            <dd>gross pay &times; 6.2%, and gross pay &times; 1.45%, rounded to the cent. Over a year, Social Security stops at the wage base, and Additional Medicare starts above $200,000.</dd>
+            <dt>Federal withholding <span class="tag">official method, simple W-4</span></dt>
+            <dd>IRS Publication 15-T (2026), Worksheet 1A: gross &times; paychecks per year, minus $8,600, then look up the row in the table below, then divide by paychecks per year. Assumes a 2020-or-later W-4 marked Single with nothing else filled in.</dd>
+            <dt>Georgia withholding <span class="tag">official method, simple G-4</span></dt>
+            <dd>Georgia 2026 Employer's Tax Guide, Percentage Method: (gross &minus; the Table E deduction for your pay schedule) &times; 4.99%. Assumes a G-4 marked Single with no dependents.</dd>
+            <dt>Tax for the year <span class="tag">estimate</span></dt>
+            <dd>Federal: (yearly gross &minus; standard deduction) taxed with the 2026 brackets below. Georgia: (yearly gross &minus; $15,000) &times; 4.99%. Georgia's rules for dependents were not checked, so this uses the full $15,000 for everyone.</dd>
+            <dt>Hours to afford it</dt>
+            <dd>price &divide; take-home pay per hour, where take-home per hour = take-home pay &divide; gross pay &times; hourly wage.</dd>
+            <dt>Self-employment tax <span class="tag">estimate</span></dt>
+            <dd>(money paid &minus; expenses) &times; 92.35% = net earnings. If net earnings are $400 or more: net earnings &times; 15.3% (the 12.4% Social Security part stops at the $184,500 wage base).</dd>
+          </dl>
+        </section>
+
+        <section class="sheet">
+          <h3 class="mini-title">The tables</h3>
+          <details class="math-table">
+            <summary>Federal withholding table (Publication 15-T 2026, Single, standard)</summary>
+            <div class="table-scroll"><table class="rows" id="table-withholding"></table></div>
+          </details>
+          <details class="math-table">
+            <summary>Federal income tax brackets 2026 (Rev. Proc. 2025-32, single)</summary>
+            <div class="table-scroll"><table class="rows" id="table-brackets"></table></div>
+          </details>
+        </section>
+
+        <section class="sheet">
+          <h3 class="mini-title">What this app does not do</h3>
+          <ul class="plain-list">
+            <li>Tips, overtime, bonuses, other W-4 or G-4 settings, or deductions other than taxes.</li>
+            <li>Georgia's rules for dependents, Georgia personal exemptions, and Georgia returns in detail.</li>
+            <li>Income tax on self-employment profit (it shows self-employment tax only).</li>
+            <li>Married filers, people 65 or older, and any year other than 2026.</li>
+          </ul>
+        </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div>
+        <p class="privacy"><strong>Nothing you type is sent anywhere.</strong> Your entries are kept in this browser's local storage, on this device only. <button type="button" class="text-button" id="clear-data">Clear saved data</button></p>
+        <p id="clear-status" class="clear-status" role="status"></p>
+        <p>Estimates for learning, not tax advice. 2026 figures checked 2026-12-06. Works offline once loaded.</p>
+      </div>
+      <fieldset class="theme" id="theme">
+        <legend class="spoken">Colors</legend>
+        <div class="choices" id="theme-choices">
+                <span class="thumb" aria-hidden="true"></span>
+                <label><input type="radio" name="theme" value="light" />Light</label>
+                <label><input type="radio" name="theme" value="dark" />Dark</label>
+                <label><input type="radio" name="theme" value="auto" />Match my device</label>
+              </div>
+      </fieldset>
+    </footer>
+
+    <script src="logic.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

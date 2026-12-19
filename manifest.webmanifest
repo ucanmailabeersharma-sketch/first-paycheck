@@ -1,0 +1,18 @@
+{
+  "name": "First Paycheck (Georgia)",
+  "short_name": "First Paycheck",
+  "description": "See where your paycheck goes in Georgia, how many hours something costs, and whether you have to file. Private and offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#2a231a",
+  "theme_color": "#2a231a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

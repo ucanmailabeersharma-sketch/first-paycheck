@@ -1,0 +1,606 @@
+/* First Paycheck (Georgia)
+   Look: everything happens inside Brueghel's crowded office. The home page travels through the
+   painting. The calculator lies on it: what you type into is glass, and what comes out is paper,
+   like everything else in that office.
+   The green of the office's window glass only ever means "this part is yours".
+   Rules for this file: fonts already on the device, no shadows, and gradients only on glass,
+   on the green button, on paper tags and on the dark over the painting.
+   tests/contrast.test.js reads the two color blocks and fails if any text is too faint. */
+
+/* ---------- colors: light (the default) ---------- */
+:root {
+  --wall: #2a231a;
+  --sheet: #fbf8f0;
+  --well: #f0eadc;
+  --ink: #16130e;
+  --ink-soft: #554e41;
+  --rule: #cfc6b2;
+  --line: #857b67;
+  --keep: #1c6157;
+  --keep-soft: #dfeae2;
+  --note: #f3e7c6;
+  --error: #9a2a17;
+  --seg-take: #1c6157;
+  --seg-ss: #a2371f;
+  --seg-med: #ae7714;
+  --seg-fed: #3b3429;
+  --seg-ga: #4f6f93;
+  /* a glass panel: its tint, its rim, the reflection and the light under the mouse */
+  --glass-a: rgba(252, 249, 241, 0.88);
+  --glass-b: rgba(240, 234, 220, 0.87);
+  --rim-a: rgba(255, 255, 255, 0.95);
+  --rim-b: rgba(255, 255, 255, 0.34);
+  --shine: rgba(255, 255, 255, 0.6);
+  /* a glass field or selector: its fill and its rim */
+  --field-a: rgba(255, 255, 255, 0.85);
+  --field-b: rgba(255, 255, 255, 0.42);
+  --line-a: rgba(92, 82, 62, 0.9);
+  --line-b: rgba(92, 82, 62, 1);
+  --groove-a: rgba(70, 58, 36, 0.24);
+  --groove-b: rgba(70, 58, 36, 0.12);
+  --thumb-a: rgba(255, 255, 255, 1);
+  --thumb-b: rgba(250, 246, 235, 0.9);
+  color-scheme: light;
+}
+
+/* ---------- colors: dark (set by the selector at the bottom or by the device) ---------- */
+:root[data-theme="dark"] {
+  --wall: #14110c;
+  --sheet: #211c14;
+  --well: #16120c;
+  --ink: #f6eedd;
+  --ink-soft: #c9bea6;
+  --rule: #463d2d;
+  --line: #948a74;
+  --keep: #86cbb9;
+  --keep-soft: #1c302a;
+  --note: #372c16;
+  --error: #ffa997;
+  --seg-take: #86cbb9;
+  --seg-ss: #e08a6e;
+  --seg-med: #deb052;
+  --seg-fed: #cfc3a8;
+  --seg-ga: #93b4d6;
+  --glass-a: rgba(44, 36, 24, 0.72);
+  --glass-b: rgba(22, 18, 12, 0.78);
+  --rim-a: rgba(255, 240, 212, 0.55);
+  --rim-b: rgba(255, 240, 212, 0.14);
+  --shine: rgba(255, 240, 212, 0.1);
+  --field-a: rgba(255, 240, 212, 0.16);
+  --field-b: rgba(255, 240, 212, 0.05);
+  --line-a: rgba(255, 240, 212, 0.74);
+  --line-b: rgba(255, 240, 212, 0.5);
+  --groove-a: rgba(255, 240, 212, 0.07);
+  --groove-b: rgba(255, 240, 212, 0.14);
+  --thumb-a: rgba(255, 244, 220, 0.4);
+  --thumb-b: rgba(255, 240, 212, 0.18);
+  color-scheme: dark;
+}
+
+/* ---------- base ---------- */
+:root {
+  --serif: "Hoefler Text", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "Noto Serif", Georgia, serif;
+  --sans: "Avenir Next", Avenir, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --cream: #fffaf0;
+  --edge: 1.25rem;
+}
+
+/* How bright a field is. Registered as a number, so the browser can fade it. */
+@property --glow { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--wall); }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 1rem/1.5 var(--sans);
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; text-wrap: balance; }
+h1 { font-size: 3rem; line-height: 1; }
+h2 { font-size: 1.75rem; line-height: 1.1; }
+h3 { font-size: 1.3125rem; line-height: 1.2; }
+b, strong { font-weight: 600; }
+a { color: var(--keep); text-underline-offset: 0.15em; }
+
+main { min-height: 70vh; }
+.wrap { padding: 2.5rem var(--edge); color: var(--cream); }
+.soft, .small { color: var(--ink-soft); font-size: 0.9375rem; }
+
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+/* Headings and the page area only get focus from the code, as a place to continue from. */
+main:focus, h1:focus { outline: none; }
+
+.skip {
+  position: absolute;
+  left: 0.5rem;
+  top: -5rem;
+  z-index: 3;
+  padding: 0.75rem 1rem;
+  background: var(--sheet);
+  color: var(--ink);
+}
+.skip:focus { top: 0.5rem; }
+.spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; user-select: none; }
+
+/* ---------- the top bar: on the painting, on every page ---------- */
+.band {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.625rem var(--edge);
+  color: var(--cream);
+}
+.band :focus-visible { outline-color: var(--cream); }
+.brand {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: inherit;
+  font: 1.5rem/1 var(--serif);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+[data-page="home"] .tabs, body:not([data-page="home"]) .band .button { display: none; }
+[data-page="home"]:has(.is-live) .band { position: fixed; left: 0; right: 0; top: 0; }
+
+/* ---------- buttons ---------- */
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--line-a);
+  border-radius: 12px;
+  background: none;
+  color: var(--ink);
+  font: 500 1rem/1.2 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.button.small { min-height: 2.75rem; padding: 0.25rem 1rem; font-size: 1rem; white-space: nowrap; }
+.band .button, .band .choices {
+  border-color: rgba(255, 244, 222, 0.5);
+  background: linear-gradient(115deg, rgba(58, 48, 33, 0.72), rgba(20, 16, 11, 0.72));
+  color: var(--cream);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+}
+.band .button:hover { border-color: #b9e0d4; }
+/* Pale green, like the light through the office window */
+.button.pale { border: 0; background: linear-gradient(100deg, #cdeae0, #93cbbb 55%, #6fb3a3); color: #10130f; }
+.text-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* Words that can move under the mouse. home/hover.js cuts them out and moves them. */
+.word { display: inline-block; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* ---------- forms: glass ---------- */
+.field { display: grid; gap: 0.375rem; align-content: start; min-width: 0; margin: 0; padding: 0; border: 0; }
+.field label, .field legend { padding: 0; font-weight: 500; }
+.field legend { margin-bottom: 0.375rem; }
+.field .choices label { font-weight: 400; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: end; }
+.fields { display: grid; gap: 1.25rem; }
+
+/* Glass: a fill that is brighter at the top left, and a rim that catches the light there. */
+input[type="number"], .choices {
+  border: 1px solid;
+  border-color: var(--line-a) var(--line-b) var(--line-b) var(--line-a);
+  background:
+    linear-gradient(rgb(255 255 255 / var(--glow)), rgb(255 255 255 / var(--glow))) padding-box,
+    linear-gradient(160deg, var(--field-a), var(--field-b)) padding-box;
+}
+input[type="number"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 3.5rem;
+  padding: 0.375rem 1rem;
+  border-radius: 14px;
+  color: var(--ink);
+  font: 1.625rem/1.2 var(--serif);
+  font-variant-numeric: lining-nums;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { margin: 0; -webkit-appearance: none; }
+input[type="number"]:hover { --glow: 0.07; }
+input[type="number"]:focus { --glow: 0.14; }
+.money-input { position: relative; display: block; }
+.money-input > span { position: absolute; z-index: 1; left: 1rem; top: 50%; translate: 0 -50%; color: var(--ink-soft); font: 1.625rem/1.2 var(--serif); pointer-events: none; }
+.money-input input[type="number"] { padding-left: 2.125rem; }
+
+/* The sliding selector. home/slider.js moves the thumb; the rest is radio buttons or tabs. */
+.choices {
+  --field-a: var(--groove-a);
+  --field-b: var(--groove-b);
+  position: relative;
+  display: inline-flex;
+  padding: 0.25rem;
+  border-radius: 999px;
+  cursor: grab;
+  touch-action: pan-y; /* sideways is ours, up and down still scrolls the page */
+  user-select: none;
+  -webkit-user-select: none;
+}
+.choices:active { cursor: grabbing; }
+.choices :is(label, button) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border-radius: 999px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: inherit;
+}
+@media (max-width: 22rem) { .choices :is(label, button) { padding: 0 0.8125rem; font-size: 0.9375rem; } }
+.choices input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.choices :is(label:has(:focus-visible), button:focus-visible) { outline: 3px solid currentColor; outline-offset: 1px; }
+.thumb {
+  position: absolute;
+  left: 0;
+  top: 0.25rem;
+  bottom: 0.25rem;
+  border: 1px solid;
+  border-color: var(--rim-a) var(--rim-b) var(--rim-b) var(--rim-a);
+  border-radius: 999px;
+  background: linear-gradient(165deg, var(--thumb-a), var(--thumb-b)) padding-box;
+  opacity: 0;
+}
+[data-ready] .thumb { opacity: 1; }
+.field .choices { display: flex; }
+.field .choices label { flex: 1 1 auto; justify-content: center; padding: 0 0.625rem; }
+.tabs { font-size: 0.9375rem; }
+.tabs { --thumb-a: rgba(255, 248, 232, 0.42); --thumb-b: rgba(255, 248, 232, 0.2); --rim-a: rgba(255, 248, 232, 0.7); --rim-b: rgba(255, 248, 232, 0.2); }
+@media (max-width: 40rem) {
+  .tabs { display: flex; order: 3; width: 100%; }
+  .tabs button { flex: 1 1 auto; justify-content: center; padding: 0 0.5rem; }
+}
+@media (max-width: 26rem) { .field .choices { font-size: 0.875rem; } .field .choices label { padding: 0 0.25rem; } }
+@media (max-width: 23rem) {
+  .choices { font-size: 0.875rem; }
+  .tabs button { padding: 0 0.25rem; }
+  .field .choices label { flex: 1 1 0; line-height: 1.15; text-align: center; white-space: normal; }
+}
+
+/* An on and off switch: a checkbox with a glass knob */
+.switch { position: relative; display: grid; grid-template-columns: 3.5rem 1fr; gap: 0.875rem; align-items: center; min-height: 2.75rem; cursor: pointer; }
+.switch input { position: absolute; left: 0; top: 50%; width: 3.5rem; height: 2rem; margin: -1rem 0 0; opacity: 0; cursor: pointer; }
+.knob { position: relative; height: 2rem; border: 1px solid var(--line-b); border-radius: 999px; background: linear-gradient(160deg, var(--groove-a), var(--groove-b)); }
+.knob::after { content: ""; position: absolute; left: 2px; top: 2px; bottom: 2px; width: 1.75rem; border: 1px solid var(--line-a); border-radius: 999px; background: linear-gradient(165deg, #ffffff, #efe8d8); }
+.switch :checked + .knob { border-color: var(--keep); background: var(--keep); }
+.switch :checked + .knob::after { translate: 1.375rem 0; border-color: transparent; }
+.switch :focus-visible + .knob { outline: 3px solid var(--ink); outline-offset: 3px; }
+.error { color: var(--error); font-weight: 500; }
+.error:empty { display: none; }
+
+/* ---------- home: the painting ----------
+   First the still version, for anyone who asked for less motion. home/stage.js adds .is-live,
+   and then the whole page happens inside the painting. */
+.picture { overflow: hidden; background: #2a2016; } /* the painting's own shadows, until it loads */
+.picture img { display: block; width: 100%; height: auto; transform: scale(1.03); /* crops the scan's dark edge */ }
+.picture canvas, .threads, .hang { display: none; }
+.scene { padding: 2.5rem var(--edge) 0; color: var(--cream); }
+.say { display: grid; gap: 0.75rem; max-width: 32rem; margin-top: 0.75rem; }
+.scene h1 { font-size: 3rem; }
+.scene h2 { font-size: 2.25rem; }
+.scene .actions { margin-top: 1.5rem; }
+.finale { padding-bottom: 3rem; }
+
+/* Thirty-six screens of scrolling, while the painting stays put and fills the window. */
+.is-live { height: 3600vh; }
+.is-live .stage { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; }
+.is-live .picture, .is-live .picture canvas, .is-live .threads { position: absolute; inset: 0; width: 100%; height: 100%; }
+.is-live .picture img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; }
+.is-live .is-awake canvas, .is-live .threads { display: block; }
+.threads { pointer-events: none; }
+
+/* The words hang on the threads, straight on the painting. home/painting.js darkens their side. */
+.is-live .scene {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  padding: 5.25rem var(--edge) 2rem;
+}
+.is-live .low { align-content: end; padding-bottom: 2rem; }
+.is-live :is(h1, h2, .say) .word { opacity: 0; }
+.is-live .scene h1, .is-live .scene h2 { max-width: 8em; font-size: clamp(2rem, 9.5vw, 4rem); line-height: 0.98; letter-spacing: -0.035em; }
+.say p { text-wrap: pretty; }
+.is-live .say { gap: 0.625rem; max-width: 32rem; margin-top: 0.75rem; font-size: 1.0625rem; line-height: 1.42; }
+.is-live .scene .actions { margin-top: 1.25rem; opacity: 0; }
+/* Without the moving painting, this does the shader's job: dark behind the words. */
+.is-live .picture:not(.is-awake) ~ .scene { isolation: isolate; }
+.is-live .picture:not(.is-awake) ~ .scene::before { content: ""; position: absolute; z-index: -1; inset: -200px 0; background: rgba(16, 12, 8, 0.72); opacity: var(--shade, 0); }
+.is-live .picture:not(.is-awake) ~ .finale::before { content: none; } /* stage.js darkens the whole wall there */
+
+/* Small paper tags that hang on the loose thread */
+.is-live .hang {
+  position: absolute;
+  left: -0.90625rem; /* so the hole is at the end of its thread */
+  top: -0.90625rem;
+  padding: 0.5rem 0.875rem 0.5rem 1.75rem;
+  border-radius: 2px;
+  background: linear-gradient(100deg, #f7eed6, #e6d3a6);
+  color: #1a150d;
+  font: italic 1.125rem/1.15 var(--serif);
+  white-space: nowrap;
+  opacity: 0;
+  transform-origin: 0.90625rem 0.90625rem;
+  pointer-events: none;
+}
+.hang::before { content: ""; position: absolute; left: 0.6875rem; top: 0.6875rem; width: 0.4375rem; height: 0.4375rem; border-radius: 50%; background: #5b4526; }
+@media (min-aspect-ratio: 1/1) { .is-live .hang { display: block; } }
+
+.scenes :focus-visible { outline-color: var(--cream); }
+
+/* The end: the painting hangs small inside itself, and the last words hang beside it. */
+.mine { width: 100%; max-width: 30rem; margin-top: 1.5rem; }
+/* Hairlines that start gold, like the frame, and fade into the dark */
+.mine div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.625rem 0; border-top: 1px solid; border-image: linear-gradient(90deg, #e2b865, rgba(226, 184, 101, 0.15)) 1; }
+.mine dt { font-size: 1.0625rem; }
+.mine dd { font: 1.75rem/1 var(--serif); font-variant-numeric: lining-nums; letter-spacing: -0.02em; }
+.mine div:last-child dd { font-size: 2.5rem; color: #a9ddcd; }
+.small-print { display: grid; gap: 0.5rem; max-width: 34rem; margin-top: 1.25rem; font-size: 0.875rem; line-height: 1.4; }
+.is-live .finale { display: flex; flex-direction: column; align-items: flex-start; padding-top: calc(11.5dvh + min(78vw / 1.6, 25dvh) + 2.25rem); }
+.is-live .finale > * { flex: none; }
+.is-live .finale .say { margin-top: 0.5rem; }
+.is-live .finale .mine { margin-top: 1rem; }
+.is-live .finale .small-print { margin-top: 1rem; font-size: 0.8125rem; line-height: 1.35; }
+[data-page="home"]:has(.is-live) footer { display: none; }
+
+/* ---------- the calculator: the painting stays behind it ---------- */
+body:not([data-page="home"])::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(rgba(16, 12, 8, 0.78), rgba(16, 12, 8, 0.78)),
+    url("art/tax-office-2800.jpg") 68% 42% / max(125vw, 200vh) auto;
+}
+/* Each page looks at its own part of the room. */
+body[data-page="afford"]::before { background-position: 0 0, 55% 88%; }
+body[data-page="file"]::before { background-position: 0 0, 100% 25%; }
+body[data-page="math"]::before { background-position: 0 0, 8% 12%; }
+
+.panel { display: grid; gap: 1.75rem; padding: 2rem var(--edge) 3rem; }
+.panel > * { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-content: start; min-width: 0; }
+.ask h1, .ask .lead { color: var(--cream); }
+.lead { max-width: 28rem; font-size: 1.125rem; line-height: 1.45; text-wrap: pretty; }
+
+.glass {
+  --x: 85%;
+  --y: 0%;
+  display: grid;
+  gap: 1.375rem;
+  padding: 1.5rem 1.25rem;
+  border: 1px solid;
+  border-color: var(--rim-a) var(--rim-b) var(--rim-b) var(--rim-a); /* lit from the top left, like the painting */
+  border-radius: 22px;
+  background:
+    radial-gradient(22rem circle at var(--x) var(--y), var(--shine), transparent) padding-box, /* the light under the mouse */
+    linear-gradient(118deg, var(--shine), transparent 24%) padding-box, /* a reflection across the corner */
+    linear-gradient(140deg, var(--glass-a), var(--glass-b)) padding-box;
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  backdrop-filter: blur(20px) saturate(1.5);
+}
+.glass .button { justify-self: start; }
+
+/* The answer, right under what you typed, so it's in view while you type */
+.yours { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.75rem; color: var(--cream); font-size: 1.125rem; }
+.yours strong { font: clamp(3.25rem, 15vw, 5rem)/1 var(--serif); font-variant-numeric: lining-nums; letter-spacing: -0.04em; color: #a9ddcd; }
+
+/* ---------- paper ---------- */
+.sheet { padding: 1.5rem 1.25rem; border-radius: 3px; background: var(--sheet); }
+.sheet > * + * { margin-top: 1rem; }
+.sheet h3:not(:first-child) { margin-top: 2rem; }
+.tag { color: var(--ink-soft); font: italic 1rem/1.2 var(--serif); white-space: nowrap; }
+.notice { font-size: 0.9375rem; }
+.sheet .notice, .note { padding: 0.75rem 0.875rem; background: var(--note); color: var(--ink); font-size: 0.9375rem; }
+
+/* The stub is torn off along a row of holes, at the top and at the bottom. */
+.stub {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  -webkit-mask: radial-gradient(circle 4px at 8px 4px, transparent 96%, #000) 0 -4px / 16px 100% repeat;
+  mask: radial-gradient(circle 4px at 8px 4px, transparent 96%, #000) 0 -4px / 16px 100% repeat;
+}
+.stub-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 0.5rem 1rem; padding-bottom: 0.875rem; border-bottom: 2px solid var(--ink); }
+.stub-head h2 { font-size: 2.25rem; }
+.stub-meta { color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.4; white-space: pre-line; }
+.sheet > .lines { margin: 0; padding: 0; list-style: none; }
+.line { padding: 0.875rem 0; border-bottom: 1px solid var(--rule); }
+.line-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.line-name { font-weight: 600; }
+.line-name .tag { margin-left: 0.25rem; font-weight: 400; }
+.amount { font: 1.5rem/1.1 var(--serif); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.amount.minus::before { content: "\2212\2009"; color: var(--ink-soft); }
+.line-why { max-width: 34rem; margin-top: 0.25rem; color: var(--ink-soft); font-size: 0.9375rem; text-wrap: pretty; }
+.line-gross { border-color: var(--ink); }
+.line-net { margin: 0 -1.25rem; padding: 1.125rem 1.25rem; border: 0; background: var(--keep-soft); }
+.line-net .line-name { font-size: 1.125rem; }
+.line-net .amount { color: var(--keep); font-size: clamp(2.5rem, 11vw, 3.5rem); line-height: 1; letter-spacing: -0.03em; }
+
+summary { cursor: pointer; }
+.math summary, .math-table summary { width: fit-content; margin-top: 0.25rem; padding: 0.25rem 0; color: var(--keep); font-size: 0.9375rem; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.2em; }
+.math summary:hover, .math-table summary:hover { text-decoration-color: currentColor; }
+.math p, .file-math { margin-top: 0.375rem; padding: 0.75rem 0.875rem; background: var(--well); font-size: 0.9375rem; font-variant-numeric: tabular-nums; line-height: 1.6; white-space: pre-line; }
+
+.key { display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.5rem; }
+.key-take, .seg-take { background: var(--seg-take); }
+.key-ss, .seg-ss { background: var(--seg-ss); }
+.key-med, .seg-med { background: var(--seg-med); }
+.key-fed, .seg-fed { background: var(--seg-fed); }
+.key-ga, .seg-ga { background: var(--seg-ga); }
+.sheet > .dollar { margin-top: 1.75rem; }
+.bar { display: flex; gap: 2px; height: 2.25rem; margin-top: 0.75rem; overflow: hidden; }
+.seg { display: block; flex: 0 1 0%; min-width: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 0.75rem; padding: 0; list-style: none; color: var(--ink-soft); font-size: 0.9375rem; }
+.legend b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.stub-foot { color: var(--ink-soft); font-size: 0.875rem; }
+
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+th, td { padding: 0.625rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+thead th { border-color: var(--ink); color: var(--ink-soft); font-size: 0.875rem; font-weight: 500; }
+.totals th[scope="row"] { font-weight: 400; }
+.totals td, .totals thead th { padding-left: 1rem; text-align: right; font-variant-numeric: lining-nums tabular-nums; }
+.totals .total-row > * { border-bottom: 0; border-top: 1px solid var(--ink); font-weight: 600; }
+.sources th, .sources td, .rows th, .rows td { padding-right: 1rem; }
+.sources { min-width: 40rem; }
+.sources td:nth-child(2) { min-width: 8rem; font-variant-numeric: tabular-nums; }
+.sources td:last-child { padding-right: 0; white-space: nowrap; }
+.rows { min-width: 34rem; font-variant-numeric: tabular-nums; }
+
+.explainer summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; list-style: none; }
+.explainer summary::-webkit-details-marker { display: none; }
+.explainer summary::after { content: "+"; flex: none; color: var(--keep); font: 300 2.25rem/1 var(--sans); }
+.explainer[open] summary::after { rotate: 45deg; }
+.explainer h2 { font-size: 1.5rem; }
+.reasons, .plain-list { display: grid; gap: 0.75rem; padding-left: 1.25rem; }
+.formulas dt { margin-top: 1rem; font-weight: 600; }
+.formulas dd { margin-top: 0.25rem; color: var(--ink-soft); }
+
+/* ---------- hours to afford it ---------- */
+.afford-big { color: var(--keep); font: clamp(3.5rem, 16vw, 6rem)/0.95 var(--serif); font-variant-numeric: lining-nums; letter-spacing: -0.04em; }
+.afford-unit { color: var(--ink); font-size: 1.5rem; letter-spacing: -0.01em; white-space: nowrap; }
+#afford-body { display: grid; gap: 1.25rem; }
+.sheet > .spoken + * { margin-top: 0; }
+.blocks { display: flex; flex-wrap: wrap; gap: 4px; }
+.block { position: relative; width: 1.875rem; height: 1.875rem; background: var(--well); }
+.block > i { position: absolute; inset: 0; background: var(--seg-take); transform: scaleX(var(--fill, 1)); transform-origin: left; }
+.blocks-more { align-self: center; padding-left: 0.375rem; color: var(--ink-soft); }
+
+/* ---------- do I have to file ---------- */
+.sheet > .file-math { margin-top: 1.25rem; }
+.verdict { font: 2rem/1.12 var(--serif); letter-spacing: -0.02em; text-wrap: balance; }
+.verdict-reasons { display: grid; gap: 0.5rem; padding-left: 1.125rem; }
+.verdict-reasons:empty { display: none; }
+.georgia-file { display: grid; gap: 0.5rem; padding-top: 1.125rem; border-top: 1px solid var(--ink); }
+.georgia-verdict { font: 1.375rem/1.2 var(--serif); letter-spacing: -0.01em; }
+.set-aside { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.25rem 1rem; margin-inline: -1.25rem; padding: 1.125rem 1.25rem; background: var(--keep-soft); }
+.set-aside-amount { color: var(--keep); font: 3rem/1 var(--serif); font-variant-numeric: lining-nums; letter-spacing: -0.03em; }
+
+/* ---------- footer ---------- */
+.foot { display: grid; gap: 1.25rem; padding: 1.5rem var(--edge) 3rem; color: #e9e1cf; font-size: 0.9375rem; }
+.foot > div { display: grid; gap: 0.5rem; max-width: 42rem; }
+.foot :focus-visible { outline-color: var(--cream); }
+.foot .choices { border-color: rgba(255, 244, 222, 0.5); background: linear-gradient(115deg, rgba(58, 48, 33, 0.72), rgba(20, 16, 11, 0.72)); color: var(--cream); --thumb-a: rgba(255, 248, 232, 0.42); --thumb-b: rgba(255, 248, 232, 0.2); --rim-a: rgba(255, 248, 232, 0.7); --rim-b: rgba(255, 248, 232, 0.2); }
+.theme { min-width: 0; margin: 0; padding: 0; border: 0; }
+.clear-status { color: #b9e0d4; }
+.clear-status:empty { display: none; }
+
+/* ---------- wider screens: what you type | what comes out ---------- */
+@media (min-width: 60rem) {
+  :root { --edge: 4.5rem; }
+  /* Dark behind the words on the left, clearer on the right. contrast.test.js checks this. */
+  body:not([data-page="home"])::before {
+    background-image: linear-gradient(100deg, rgba(16, 12, 8, 0.86), rgba(16, 12, 8, 0.76) 60%, rgba(16, 12, 8, 0.42) 88%, rgba(16, 12, 8, 0.34)), url("art/tax-office-2800.jpg");
+  }
+  .band { padding-block: 1rem; }
+  .panel { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2rem 5rem; align-items: start; padding-top: 3.5rem; padding-bottom: 5rem; }
+  .ask { position: sticky; top: 2rem; }
+  .ask h1 { font-size: clamp(3.75rem, 6vw, 6rem); line-height: 0.95; letter-spacing: -0.035em; }
+  .glass { padding: 2rem; }
+  .sheet { padding: 2.25rem 2.5rem; }
+  .line-net, .set-aside { margin-inline: -2.5rem; padding-inline: 2.5rem; }
+  .foot { grid-template-columns: 1fr auto; align-items: end; }
+
+  .scenes:not(.is-live) .stage { display: grid; grid-template-columns: repeat(2, 1fr); align-items: start; padding-bottom: 3rem; }
+  .scenes:not(.is-live) .picture, .scenes:not(.is-live) .finale { grid-column: 1 / -1; }
+}
+/* A laptop window that is short: the form must not be taller than the window while it sticks */
+@media (min-width: 60rem) and (max-height: 50rem) { .ask { position: static; } }
+
+/* Small phones: the same words, set a little tighter */
+@media (max-width: 22rem), (max-height: 42rem) {
+  .is-live .scene { padding-top: 4.5rem; }
+  .is-live .low { padding-bottom: 1.25rem; }
+  .is-live .scene h1, .is-live .scene h2 { font-size: 1.75rem; }
+  .is-live .say { gap: 0.5rem; font-size: 0.9375rem; line-height: 1.36; }
+  .is-live .finale { padding-top: calc(11.5dvh + min(78vw / 1.6, 25dvh) + 1.75rem); }
+  .is-live .finale .say { display: none; }
+}
+
+@media (max-height: 48rem) and (max-aspect-ratio: 1/1) {
+  .is-live .finale .say { display: none; }
+}
+@media (max-height: 42rem) and (max-aspect-ratio: 1/1) {
+  .is-live .finale .mine { margin-top: 0.5rem; }
+  .is-live .finale .mine div { padding: 0.25rem 0; }
+  .is-live .finale .mine dd { font-size: 1.375rem; }
+  .is-live .finale .actions { margin-top: 0.625rem; }
+  .is-live .finale .small-print { gap: 0.25rem; margin-top: 0.625rem; font-size: 0.6875rem; line-height: 1.3; }
+}
+@media (max-width: 19rem) {
+  .choices { font-size: 0.8125rem; }
+  .tabs button { padding: 0 0.125rem; }
+  .theme label { padding: 0 0.5rem; }
+}
+/* Between a tablet and a laptop the form's column is narrow */
+@media (min-width: 60rem) and (max-width: 80rem) {
+  .glass { padding: 1.5rem; }
+  .field .choices { font-size: 0.875rem; }
+  .field .choices label { padding: 0 0.25rem; }
+}
+
+/* A window wider than it is tall: the words take the left or right side, halfway down. */
+@media (min-aspect-ratio: 1/1) {
+  .is-live .scene { align-content: center; padding: 4.5rem var(--edge) 3rem; }
+  .is-live .right { left: auto; width: calc(25.5rem + var(--edge) + 1.5rem); }
+  .is-live .scene h1, .is-live .scene h2 { max-width: 5.6em; font-size: clamp(2.5rem, 5.4vw, 6rem); }
+  .is-live .right h2 { font-size: clamp(2.5rem, 4.6vw, 5rem); }
+  .is-live .say { gap: 0.875rem; max-width: 24.5rem; margin-top: 2.75rem; font-size: 1.125rem; line-height: 1.45; }
+  .is-live .finale { justify-content: center; padding-top: 4.5rem; width: min(46vw, 40rem); left: 0; right: auto; }
+  .is-live .finale .say { margin-top: 2.5rem; }
+}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Things answer a mouse or a finger softly instead of at once. */
+  input { transition: --glow 350ms ease, outline-offset 250ms ease; }
+  .button { transition: scale 450ms cubic-bezier(0.2, 1.3, 0.4, 1), border-color 350ms ease, outline-offset 250ms ease; }
+  .button:active { scale: 0.965; }
+  .thumb { transition: scale 450ms cubic-bezier(0.2, 1.3, 0.4, 1), opacity 300ms ease; }
+  .choices:active .thumb { scale: 1.02 1.1; }
+  .knob { transition: background-color 300ms ease, border-color 300ms ease; }
+  .knob::after { transition: translate 450ms cubic-bezier(0.2, 1.3, 0.4, 1); }
+  .seg { transition: flex-basis 650ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .explainer summary::after { transition: rotate 300ms ease; }
+  .math summary, .math-table summary { transition: text-decoration-color 250ms ease; }
+  /* One page, or one set of colors, fades into the next. */
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 420ms; animation-timing-function: ease; }
+  .block > i { animation: work 260ms ease backwards; animation-delay: calc(var(--i, 0) * 25ms); }
+  @keyframes work { from { transform: scaleX(0); } }
+}

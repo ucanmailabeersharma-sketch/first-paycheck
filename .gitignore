@@ -1,0 +1,15 @@
+# macOS and editor files
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Secrets (this project needs none; keep them out anyway)
+.env
+.env.*
+
+# Local Claude Code files
+.claude/
+
+# Node (no packages are used; just in case)
+node_modules/
